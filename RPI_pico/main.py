@@ -36,8 +36,7 @@ myID = 2
 ssid = ''
 password = ''
 ####### TCP SERVER#############
-server = '192.168.1.159'
-# server='10.10.10.1'
+server='10.10.10.1'
 sport = 8008
 ####### LCD#####################
 lcdSDA_pin = 0
