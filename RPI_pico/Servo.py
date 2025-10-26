@@ -4,6 +4,7 @@
 
 from machine import Pin, PWM
 
+
 class Servo:
     __servo_pwm_freq = 50
     __min_u16_duty = 1802
@@ -12,10 +13,8 @@ class Servo:
     max_angle = 180
     current_angle = 0.001
 
-
     def __init__(self, pin):
         self.__initialise(pin)
-
 
     def update_settings(self, servo_pwm_freq, min_u16_duty, max_u16_duty, min_angle, max_angle, pin):
         self.__servo_pwm_freq = servo_pwm_freq
@@ -24,7 +23,6 @@ class Servo:
         self.min_angle = min_angle
         self.max_angle = max_angle
         self.__initialise(pin)
-
 
     def move(self, angle):
         # round to 2 decimal places, so we have a chance of reducing unwanted servo adjustments
@@ -36,19 +34,19 @@ class Servo:
         # calculate the new duty cycle and move the motor
         duty_u16 = self.__angle_to_u16_duty(angle)
         self.__motor.duty_u16(duty_u16)
-    
+
     def stop(self):
         self.__motor.deinit()
-    
+
     def get_current_angle(self):
         return self.current_angle
 
     def __angle_to_u16_duty(self, angle):
         return int((angle - self.min_angle) * self.__angle_conversion_factor) + self.__min_u16_duty
 
-
     def __initialise(self, pin):
         self.current_angle = -0.001
-        self.__angle_conversion_factor = (self.__max_u16_duty - self.__min_u16_duty) / (self.max_angle - self.min_angle)
+        self.__angle_conversion_factor = (
+            self.__max_u16_duty - self.__min_u16_duty) / (self.max_angle - self.min_angle)
         self.__motor = PWM(Pin(pin))
         self.__motor.freq(self.__servo_pwm_freq)
